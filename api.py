@@ -1,7 +1,9 @@
 import requests
+import os
 
 def get_weather(location):
-    api_key = "e86b627dd91ff525a52ebdf09bba8880"
+    api_key = "500d5fad9e2400ad16ab75eae20f274c"
+    # api_key = os.getenv("OPEN_WEATHER_API")
     url =  "https://api.openweathermap.org/data/2.5/weather"
     
     params={
