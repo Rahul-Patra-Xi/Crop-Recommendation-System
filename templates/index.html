@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Recommendation System</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f7f6; margin: 40px; }
+        .container { max-width: 500px; background: white; padding: 20px; border-radius: 8px; box-shadow: 0px 0px 10px rgba(0,0,0,0.1); margin: auto; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input[type="number"],input[type="text"] { width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+        button { width: 100%; padding: 10px; background-color: #28a745; color: white; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; }
+        button:hover { background-color: #218838; }
+        .result { margin-top: 20px; padding: 15px; background-color: #d4edda; color: #155724; border-radius: 4px; text-align: center; font-size: 18px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2 style="text-align: center">Crop Recommendation Form</h2>
+    <form action="/predict" method="POST">
+        <div class="form-group"><label>Location:</label><input type="text" name="location" placeholder="Location" required></div>
+        <div class="form-group"><label>Nitrogen (N):</label><input type="number" name="N" step="any" required></div>
+        <div class="form-group"><label>Phosphorus (P):</label><input type="number" name="P" step="any" required></div>
+        <div class="form-group"><label>Potassium (K):</label><input type="number" name="K" step="any" required></div>
+        <!-- <div class="form-group"><label>Temperature (°C):</label><input type="number" name="temperature" step="any" required></div> -->
+        <!-- <div class="form-group"><label>Humidity (%):</label><input type="number" name="humidity" step="any" required></div> -->
+        <div class="form-group"><label>pH:</label><input type="number" name="ph" step="any" required></div>
+        <!-- <div class="form-group"><label>Rainfall (mm):</label><input type="number" name="rainfall" step="any" required></div> -->
+        <button type="submit">Recommend Crop</button>
+    </form>
+
+    {% if prediction %}
+    <div class="result">
+        <strong>Recommended Crop: {{ prediction }}</strong>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
