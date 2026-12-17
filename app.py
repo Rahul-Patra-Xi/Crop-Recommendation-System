@@ -1,12 +1,16 @@
 from flask import Flask, request, render_template
 import pickle
 import numpy as np
+import os
 from api import get_weather
 
 app = Flask(__name__)
 
 # Load the pre-trained machine learning model
-with open('model.pkl', 'rb') as file:
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_PATH = os.path.join(BASE_DIR, 'model.pkl')
+
+with open(MODEL_PATH, 'rb') as file:
     model = pickle.load(file)
 
 @app.route('/')
@@ -48,4 +52,4 @@ def predict():
             return render_template('index.html', prediction=f"Error processing input: {str(e)}")
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(host='0.0.0.0', port=int(os.environ.get('PORT', 5000)))

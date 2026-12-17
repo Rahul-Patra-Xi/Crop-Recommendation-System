@@ -2,8 +2,10 @@ import requests
 import os
 
 def get_weather(location):
-    # api_key = "500d5fad9e2400ad16ab75eae20f274c"
     api_key = os.getenv("OPEN_WEATHER_API")
+    if not api_key:
+        raise RuntimeError("OPEN_WEATHER_API is not configured")
+
     url =  "https://api.openweathermap.org/data/2.5/weather"
     
     params={
@@ -12,7 +14,7 @@ def get_weather(location):
             "units": "metric"
         }
     
-    response = requests.get(url, params = params)
+    response = requests.get(url, params=params, timeout=10)
     response.raise_for_status()
 
     data = response.json()
